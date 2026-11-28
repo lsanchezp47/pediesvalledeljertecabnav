@@ -775,6 +775,24 @@ h1,h2,h3{font-family:var(--font-head);letter-spacing:-.025em}
 .sf-chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--ink)}
 .sf-chip.up{background:#dcefe0;color:#1e5b2a}.sf-chip.eq{background:#fbe8c4;color:#6b4e00}
 @media (max-width:640px){.sf-part{grid-template-columns:1fr}.sf-area{grid-template-columns:1fr;gap:6px}.sf-cols{grid-template-columns:1fr}.sf-evo td:nth-child(2){display:none}.sf-evo th:nth-child(2){display:none}}
+
+/* ---- DAFO y CAME ---- */
+.dafo{margin-top:52px}
+.dafo h2{font-weight:800;font-size:clamp(28px,3.8vw,44px);line-height:1.02;letter-spacing:-.04em}
+.dafo h3{font-size:20px;font-weight:800;margin:34px 0 12px}
+.dafo .note{color:var(--muted);font-size:15px;max-width:70ch}
+.df-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.df-q{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;background:var(--surface);padding:16px 18px}
+.df-q h3{margin:0 0 4px;font-size:17px;color:var(--c)}
+.df-q small{color:var(--muted);font-size:13px}
+.df-q ul{margin:10px 0 0;padding-left:18px}.df-q li{margin-bottom:6px;font-size:15px}
+.df-q li.new::marker{color:var(--c)}
+.df-new{display:inline-block;margin-left:6px;border-radius:999px;padding:0 8px;font-size:11px;font-weight:800;background:var(--soft);color:var(--c);vertical-align:1px}
+.came{display:grid;gap:12px}
+.came>div{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--surface);padding:14px 18px}
+.came b{display:block;font-size:16px;margin-bottom:4px}
+.came p{margin:0;font-size:15px}
+@media (max-width:640px){.df-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1089,7 +1107,7 @@ const PAGINAS_FASE = {
     items:[
       ["Informe SELFIE 2026","Participación y resultados por área de la primera sesión del curso.", "#selfie"],
       ["Análisis SELFIE 2026","Fortalezas, ámbitos de mejora y evolución respecto a 2022.", "#selfie"],
-      ["DAFO","Fortalezas, debilidades, oportunidades y amenazas del centro.", S+"/1-diagn%C3%B3stico/dafo"],
+      ["DAFO y CAME","Fortalezas, debilidades, oportunidades y amenazas, y estrategias de mejora (revisión de 2026).", "#dafo"],
       ["Misión, visión y objetivos","El horizonte compartido que orienta nuestro proyecto.", S+"/1-diagn%C3%B3stico/misi%C3%B3nvisi%C3%B3n-y-objetivos-generales"]],
     prev:["#fases","Fases del PED"], next:["#plan-de-accion","2. Plan de acción"]},
   "plan-de-accion": {num:"2", fase:"Plan de acción", titulo:"De las ideas a la acción",
@@ -1389,6 +1407,67 @@ function selfieHTML(){
     <p class="note">El diagnóstico de 2022 se conserva solo de forma descriptiva, por lo que la comparación es cualitativa. El análisis completo está en el apartado 2.3 del documento del PED.</p>
   </section>`;
 }
+
+const DAFO = [
+  {t:"Fortalezas",s:"Factores internos",c:"var(--rio)",i:[
+    ["Apoyo e implicación del equipo directivo en el PED."],
+    ["Uso regular de Rayuela y del correo educarex."],
+    ["Experiencia en entornos virtuales, programas Innovated y Código Escuela 4.0."],
+    ["Recursos digitales y entornos virtuales muy bien valorados (SELFIE, área E: 4,19).",1],
+    ["Conectividad, asistencia técnica y dispositivos para el aprendizaje bien valorados (área C: 4,09).",1],
+    ["Personal cualificado para la asistencia técnica y especialistas del ciclo de Informática."],
+    ["El profesorado conoce la protección de datos (4,42) y colabora en el uso de la tecnología.",1],
+    ["Tecnología al servicio de la metodología y la implicación del alumnado; proyectos interdisciplinares bien valorados (área F: 3,91)."],
+    ["Buena disposición al desarrollo profesional continuo."],
+    ["Criterios de uso de herramientas digitales e IA acordados (Anexo V).",1]]},
+  {t:"Debilidades",s:"Factores internos",c:"var(--cereza)",i:[
+    ["Falta de tiempo del profesorado para coordinación y elaboración de materiales."],
+    ["Conocimiento todavía parcial de la estrategia digital (3,77)."],
+    ["Poco debate sobre el uso de la tecnología, con brecha entre equipo directivo (4,00) y profesorado (3,00)."],
+    ["Uso limitado de la tecnología en la evaluación, sobre todo la coevaluación (área G: 3,45).",1],
+    ["El alumnado cita poco el trabajo ajeno y verifica poco la información.",1],
+    ["Intercambio de experiencias entre docentes mejorable (3,38).",1],
+    ["Equipamiento insuficiente según el profesorado y respaldo de servidores pendiente."],
+    ["Baja participación del profesorado en el SELFIE (24 %) y sin datos del alumnado de Bachillerato y FP.",1],
+    ["Web del centro poco adecuada para difundir la estrategia digital."],
+    ["Poca difusión de la base de datos de empresas para la FCT."],
+    ["Competencia ofimática mejorable y poca formación digital por materias."]]},
+  {t:"Oportunidades",s:"Factores externos",c:"#1e7a3a",i:[
+    ["Bancos de recursos abiertos (CREA, CEDEC, Procomún)."],
+    ["Formación del CPR adaptada a las necesidades del centro."],
+    ["Programas de la administración: Innovated, Código Escuela 4.0, FEDER.",1],
+    ["Instrucción 6/2026 y orientaciones del INTEF como marco para elegir herramientas.",1],
+    ["Gemini y NotebookLM en Workspace for Education para todas las edades, si la Consejería los activa.",1],
+    ["Optativa de IA en Bachillerato y ciclo de SMR.",1],
+    ["Colaboración de la Guardia Civil en ciberseguridad."],
+    ["Entornos virtuales institucionales (Scholarium, Classroom)."]]},
+  {t:"Amenazas",s:"Factores externos",c:"#b26b00",i:[
+    ["La cuenta educarex ya no permite acceder a aplicaciones externas (desde el 9 de noviembre de 2026).",1],
+    ["Herramientas necesarias bloqueadas en educarex (Gemini, NotebookLM, Colab, SketchUp).",1],
+    ["Uso no supervisado de la IA generativa: datos personales y autoría.",1],
+    ["Baja competencia digital de las familias."],
+    ["Un 17 % del alumnado de ESO sin dispositivo adecuado o disponible en casa.",1],
+    ["Uso de dispositivos por el alumnado asociado al ocio."],
+    ["Pocas horas TIC en los currículos y pocas empresas para la FCT."],
+    ["Competencia de centros vecinos (Plasencia)."],
+    ["Rayuela no adaptada a la evaluación LOMLOE."]]}
+];
+const CAME = [
+  ["Corregir las debilidades","var(--cereza)","Difundir la estrategia digital (O1, O2); debate sobre la tecnología en CCP y departamentos (O4); evaluación, autoevaluación y coevaluación con herramientas digitales (O17, O18); cita de fuentes y verificación de la información (O19, O21); formación interna e intercambio de experiencias (O10, O11); segunda sesión de SELFIE (O2); web (O5); empresas FCT (O8); respaldo de servidores (O7)."],
+  ["Afrontar las amenazas","#b26b00","Catálogo de herramientas y procedimiento de solicitud (Anexo V); petición a la Consejería para activar Gemini, NotebookLM, Colab y SketchUp; normas de uso de la IA (apartado 4.1); préstamo de dispositivos (O9); formación de familias (O21); ciberseguridad y uso responsable (O19); adecuación de Rayuela."],
+  ["Mantener las fortalezas","var(--rio)","Apoyo del equipo directivo y revisión participativa (O1, O2); programas Innovated (O13, O14); dotación, conectividad y asistencia técnica (O6); especialistas del centro en la formación interna (O11); entornos virtuales y cuaderno del profesor (O13, O17)."],
+  ["Explotar las oportunidades","#1e7a3a","Formación con el CPR (O10, O12); Código Escuela 4.0 en proyectos interdisciplinares y formación digital del alumnado (O16, O20); recursos abiertos; metodologías activas (O15); servicios de Workspace cuando estén activados; Guardia Civil (O19)."]
+];
+function dafoHTML(){
+  return `<section class="dafo" id="dafo" aria-labelledby="t-dafo">
+    <h2 id="t-dafo">DAFO y CAME</h2>
+    <p class="note">Revisados en noviembre de 2026 con los resultados del SELFIE 2026 y los cambios del curso. Los factores nuevos se marcan como «Nuevo».</p>
+    <div class="df-grid">${DAFO.map(q => `<div class="df-q" style="--c:${q.c}"><h3>${esc(q.t)}</h3><small>${esc(q.s)}</small><ul>${q.i.map(x => `<li${x[1] ? ' class="new"' : ""}>${esc(x[0])}${x[1] ? '<span class="df-new">Nuevo</span>' : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+    <h3>Matriz CAME</h3>
+    <p class="note">Cómo se traduce el DAFO en actuaciones del plan de acción.</p>
+    <div class="came">${CAME.map(c => `<div style="--c:${c[1]}"><b>${esc(c[0])}</b><p>${esc(c[2])}</p></div>`).join("")}</div>
+  </section>`;
+}
 /* =========================================================
    Páginas de fase
    ========================================================= */
@@ -1402,6 +1481,7 @@ Object.entries(PAGINAS_FASE).forEach(([id, p]) => {
     <nav aria-label="Apartados de esta fase"><ol class="index">${items}</ol></nav>
     ${id === "implementacion" ? '<section class="calendar" id="calendario" aria-labelledby="t-cal"><div id="cal-root"></div></section>' : ""}
     ${id === "diagnostico" ? selfieHTML() : ""}
+    ${id === "diagnostico" ? dafoHTML() : ""}
     <nav class="pager" aria-label="Continuar"><a href="${p.prev[0]}"><small>Anterior</small><b>${esc(p.prev[1])}</b></a><a class="next" href="${p.next[0]}"><small>Siguiente</small><b>${esc(p.next[1])}</b></a></nav>
   </div>`;
 });
@@ -1623,7 +1703,7 @@ Object.entries(PAGINAS_FASE).forEach(([id, p]) => {
 
 const VIEWS = ["inicio","fases","diagnostico","plan-de-accion","plan-de-actuacion","implementacion","redaccion","recursos"];
 const NAV_OF = {"plan-de-actuacion":"plan-de-accion"};
-const ANCHORS = {calendario:"implementacion", selfie:"diagnostico"};
+const ANCHORS = {calendario:"implementacion", selfie:"diagnostico", dafo:"diagnostico"};
 const TITLES = {inicio:"Inicio",fases:"Fases del PED",diagnostico:"Diagnóstico","plan-de-accion":"Plan de acción","plan-de-actuacion":"Plan de actuación",implementacion:"Implementación y evaluación",redaccion:"El documento del PED",recursos:"Recursos"};
 let first = true;
 
