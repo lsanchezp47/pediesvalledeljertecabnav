@@ -747,6 +747,34 @@ h1,h2,h3{font-family:var(--font-head);letter-spacing:-.025em}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 @media print{.site-header,.site-footer,.area-nav,.search,.reader,.pager{display:none!important}.obj>.body{display:block!important}body{background:#fff}}
+
+/* ---- SELFIE 2026 ---- */
+.selfie{margin-top:52px}
+.selfie h2{font-weight:800;font-size:clamp(28px,3.8vw,44px);line-height:1.02;letter-spacing:-.04em}
+.selfie h3{font-size:20px;font-weight:800;margin:34px 0 12px}
+.selfie .note{color:var(--muted);font-size:15px;max-width:70ch}
+.sf-part{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.sf-part div{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px 18px}
+.sf-part b{display:block;font-size:34px;font-weight:800;color:var(--c)}
+.sf-part span{color:var(--muted);font-size:14px}
+.sf-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted);margin:6px 0 10px}
+.sf-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.sf-areas{display:grid;gap:14px}
+.sf-area{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:14px;align-items:center}
+.sf-area>b{font-size:15px}
+.sf-bars{display:grid;gap:4px}
+.sf-bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.sf-bar .t{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.sf-bar .t span{display:block;height:100%;border-radius:5px;background:var(--c)}
+.sf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.sf-cols>div{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;background:var(--surface);padding:16px 18px}
+.sf-cols ul{margin:8px 0 0;padding-left:18px}.sf-cols li{margin-bottom:6px}
+.sf-evo{width:100%;border-collapse:collapse;font-size:14px}
+.sf-evo th{text-align:left;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding:8px}
+.sf-evo td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.sf-chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--soft);color:var(--ink)}
+.sf-chip.up{background:#dcefe0;color:#1e5b2a}.sf-chip.eq{background:#fbe8c4;color:#6b4e00}
+@media (max-width:640px){.sf-part{grid-template-columns:1fr}.sf-area{grid-template-columns:1fr;gap:6px}.sf-cols{grid-template-columns:1fr}.sf-evo td:nth-child(2){display:none}.sf-evo th:nth-child(2){display:none}}
 </style>
 </head>
 <body>
@@ -1059,8 +1087,8 @@ const PAGINAS_FASE = {
   "diagnostico": {num:"1", fase:"Diagnóstico", titulo:"Conocer para mejorar",
     intro:"Analizamos la realidad digital del centro para decidir qué necesitamos y hacia dónde avanzar.",
     items:[
-      ["Informe SELFIE","La voz de la comunidad educativa sobre el uso de la tecnología.", S+"/1-diagn%C3%B3stico/informe-selfie"],
-      ["Análisis SELFIE","Interpretamos los resultados y detectamos necesidades.", S+"/1-diagn%C3%B3stico/an%C3%A1lisis-selfie"],
+      ["Informe SELFIE 2026","Participación y resultados por área de la primera sesión del curso.", "#selfie"],
+      ["Análisis SELFIE 2026","Fortalezas, ámbitos de mejora y evolución respecto a 2022.", "#selfie"],
       ["DAFO","Fortalezas, debilidades, oportunidades y amenazas del centro.", S+"/1-diagn%C3%B3stico/dafo"],
       ["Misión, visión y objetivos","El horizonte compartido que orienta nuestro proyecto.", S+"/1-diagn%C3%B3stico/misi%C3%B3nvisi%C3%B3n-y-objetivos-generales"]],
     prev:["#fases","Fases del PED"], next:["#plan-de-accion","2. Plan de acción"]},
@@ -1322,6 +1350,45 @@ $$("img[data-img]").forEach(im => { if (IMG[im.dataset.img]) im.src = IMG[im.dat
     `<a href="#calendario"><span class="pin" style="--c:#c98a10">${AB[mi]}</span>Calendario</a><a href="#recursos"><span class="pin" style="--c:var(--cereza)">${FLOWER}</span>Programas</a>`;
 })();
 
+
+const SELFIE = {
+  fechas:"13 de octubre - 2 de noviembre de 2026",
+  part:[["Equipo directivo","75 %","3 respuestas","var(--rio)"],["Profesorado","59 %","13 respuestas","var(--cereza)"],["Alumnado","56 %","89 respuestas","#c98a10"]],
+  areas:[["A. Liderazgo",3.78,3.69,null],["B. Colaboración y redes",3.67,3.21,3.57],["C. Infraestructura y equipos",3.94,4.26,4.07],["D. Desarrollo profesional continuo",3.67,3.49,null],
+    ["E. Pedagogía: apoyos y recursos",4.17,4.41,4.00],["F. Pedagogía: implementación en el aula",3.80,4.15,3.79],["G. Prácticas de evaluación",3.42,3.50,3.42],["H. Competencias digitales del alumnado",3.44,3.49,3.76]],
+  fuertes:["Pedagogía: apoyos y recursos (4,19): recursos en línea, creación de recursos digitales y comunicación con la comunidad.","Infraestructura y equipos (4,09): acceso a internet, asistencia técnica y dispositivos para el aprendizaje.","Implementación en el aula (3,91): la tecnología implica al alumnado y favorece la creatividad y los proyectos interdisciplinares."],
+  mejora:["Prácticas de evaluación (3,45): la coevaluación es la cuestión peor valorada por el profesorado (2,92).","Colaboración y redes (3,48): falta debate sobre el uso de la tecnología (3,00 en el profesorado).","Competencias digitales del alumnado (3,56): citar el trabajo ajeno y comprobar la fiabilidad de la información.","Desarrollo profesional continuo (3,58): intercambio de experiencias entre docentes."],
+  evo:[["A. Liderazgo","El profesorado valora la estrategia digital (3,77); en 2022 apenas la conocía.","up","Mejora"],
+    ["B. Colaboración y redes","Persiste la falta de debate y la discrepancia en la cuestión B2.","eq","Se mantiene"],
+    ["C. Infraestructura y equipos","Dispositivos para el aprendizaje y protección de datos, bien valorados.","up","Mejora"],
+    ["D. Desarrollo profesional continuo","De valoración baja a media; el intercambio de experiencias sigue débil.","","Mejora parcial"],
+    ["E. Pedagogía: apoyos y recursos","Área mejor valorada; creación de recursos con 4,38.","up","Mejora"],
+    ["F. Implementación en el aula","Los proyectos interdisciplinares pasan a valorarse bien.","up","Mejora"],
+    ["G. Prácticas de evaluación","La coevaluación sigue siendo el punto más débil.","eq","Se mantiene"],
+    ["H. Competencias digitales del alumnado","Resuelta la discrepancia en H8; sigue bajo el reconocimiento del trabajo ajeno.","","Mejora parcial"]]
+};
+function selfieHTML(){
+  const n = v => v.toFixed(2).replace(".",",");
+  const C = SELFIE.part.map(p => p[3]);
+  const bars = SELFIE.areas.map(a => `<div class="sf-area"><b>${esc(a[0])}</b><div class="sf-bars">${[1,2,3].map(i => a[i]==null ? "" :
+    `<div class="sf-bar" style="--c:${C[i-1]}" aria-label="${esc(SELFIE.part[i-1][0])}: ${n(a[i])}"><span class="t"><span style="width:${(a[i]/5*100).toFixed(1)}%"></span></span><span>${n(a[i])}</span></div>`).join("")}</div></div>`).join("");
+  return `<section class="selfie" id="selfie" aria-labelledby="t-selfie">
+    <h2 id="t-selfie">SELFIE 2026</h2>
+    <p class="note">Primera sesión del curso, ${esc(SELFIE.fechas)}. Solo participó la ESO, con participación alta en los tres colectivos; Bachillerato y Formación Profesional se incorporarán en una segunda sesión.</p>
+    <div class="sf-part">${SELFIE.part.map(p => `<div style="--c:${p[3]}"><span>${esc(p[0])}</span><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div>`).join("")}</div>
+    <h3>Puntuación media por área (ESO, escala de 1 a 5)</h3>
+    <div class="sf-legend">${SELFIE.part.map(p => `<span><i style="--c:${p[3]}"></i>${esc(p[0])}</span>`).join("")}</div>
+    <div class="sf-areas">${bars}</div>
+    <p class="note">El alumnado no responde a las áreas de Liderazgo y Desarrollo profesional continuo.</p>
+    <div class="sf-cols">
+      <div style="--c:#1e7a3a"><h3 style="margin:0">Fortalezas</h3><ul>${SELFIE.fuertes.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      <div style="--c:var(--cereza)"><h3 style="margin:0">Ámbitos de mejora</h3><ul>${SELFIE.mejora.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    </div>
+    <h3>Evolución respecto a 2022</h3>
+    <table class="sf-evo"><thead><tr><th>Área</th><th>Situación en 2026</th><th>Evolución</th></tr></thead><tbody>${SELFIE.evo.map(e => `<tr><td><b>${esc(e[0])}</b></td><td>${esc(e[1])}</td><td><span class="sf-chip ${e[2]}">${esc(e[3])}</span></td></tr>`).join("")}</tbody></table>
+    <p class="note">El diagnóstico de 2022 se conserva solo de forma descriptiva, por lo que la comparación es cualitativa. El análisis completo está en el apartado 2.3 del documento del PED.</p>
+  </section>`;
+}
 /* =========================================================
    Páginas de fase
    ========================================================= */
@@ -1334,6 +1401,7 @@ Object.entries(PAGINAS_FASE).forEach(([id, p]) => {
     <header class="page-head"><span class="kicker">Fase ${p.num}. ${esc(p.fase)}</span><h1 id="t-${id}" tabindex="-1">${esc(p.titulo)}</h1><p class="lead">${esc(p.intro)}</p></header>
     <nav aria-label="Apartados de esta fase"><ol class="index">${items}</ol></nav>
     ${id === "implementacion" ? '<section class="calendar" id="calendario" aria-labelledby="t-cal"><div id="cal-root"></div></section>' : ""}
+    ${id === "diagnostico" ? selfieHTML() : ""}
     <nav class="pager" aria-label="Continuar"><a href="${p.prev[0]}"><small>Anterior</small><b>${esc(p.prev[1])}</b></a><a class="next" href="${p.next[0]}"><small>Siguiente</small><b>${esc(p.next[1])}</b></a></nav>
   </div>`;
 });
@@ -1555,7 +1623,7 @@ Object.entries(PAGINAS_FASE).forEach(([id, p]) => {
 
 const VIEWS = ["inicio","fases","diagnostico","plan-de-accion","plan-de-actuacion","implementacion","redaccion","recursos"];
 const NAV_OF = {"plan-de-actuacion":"plan-de-accion"};
-const ANCHORS = {calendario:"implementacion"};
+const ANCHORS = {calendario:"implementacion", selfie:"diagnostico"};
 const TITLES = {inicio:"Inicio",fases:"Fases del PED",diagnostico:"Diagnóstico","plan-de-accion":"Plan de acción","plan-de-actuacion":"Plan de actuación",implementacion:"Implementación y evaluación",redaccion:"El documento del PED",recursos:"Recursos"};
 let first = true;
 
