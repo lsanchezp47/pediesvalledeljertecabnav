@@ -1353,7 +1353,7 @@ $$("img[data-img]").forEach(im => { if (IMG[im.dataset.img]) im.src = IMG[im.dat
 
 const SELFIE = {
   fechas:"13 de octubre - 2 de noviembre de 2026",
-  part:[["Equipo directivo","75 %","3 respuestas","var(--rio)"],["Profesorado","59 %","13 respuestas","var(--cereza)"],["Alumnado","56 %","89 respuestas","#c98a10"]],
+  part:[["Equipo directivo","60 %","3 de 5","var(--rio)"],["Profesorado","24 %","13 de unos 55 docentes","var(--cereza)"],["Alumnado de ESO","44 %","89 de 204","#c98a10"]],
   areas:[["A. Liderazgo",3.78,3.69,null],["B. Colaboración y redes",3.67,3.21,3.57],["C. Infraestructura y equipos",3.94,4.26,4.07],["D. Desarrollo profesional continuo",3.67,3.49,null],
     ["E. Pedagogía: apoyos y recursos",4.17,4.41,4.00],["F. Pedagogía: implementación en el aula",3.80,4.15,3.79],["G. Prácticas de evaluación",3.42,3.50,3.42],["H. Competencias digitales del alumnado",3.44,3.49,3.76]],
   fuertes:["Pedagogía: apoyos y recursos (4,19): recursos en línea, creación de recursos digitales y comunicación con la comunidad.","Infraestructura y equipos (4,09): acceso a internet, asistencia técnica y dispositivos para el aprendizaje.","Implementación en el aula (3,91): la tecnología implica al alumnado y favorece la creatividad y los proyectos interdisciplinares."],
@@ -1374,9 +1374,9 @@ function selfieHTML(){
     `<div class="sf-bar" style="--c:${C[i-1]}" aria-label="${esc(SELFIE.part[i-1][0])}: ${n(a[i])}"><span class="t"><span style="width:${(a[i]/5*100).toFixed(1)}%"></span></span><span>${n(a[i])}</span></div>`).join("")}</div></div>`).join("");
   return `<section class="selfie" id="selfie" aria-labelledby="t-selfie">
     <h2 id="t-selfie">SELFIE 2026</h2>
-    <p class="note">Primera sesión del curso, ${esc(SELFIE.fechas)}. Solo participó la ESO, con participación alta en los tres colectivos; Bachillerato y Formación Profesional se incorporarán en una segunda sesión.</p>
+    <p class="note">Primera sesión del curso, ${esc(SELFIE.fechas)}. El equipo directivo y el profesorado respondieron un cuestionario único para todo el centro; el alumnado solo participó en la ESO. Participación calculada sobre el total real del centro. La del profesorado es baja, por lo que sus resultados deben leerse con prudencia; en la segunda sesión se incorporará el alumnado de Bachillerato y Formación Profesional.</p>
     <div class="sf-part">${SELFIE.part.map(p => `<div style="--c:${p[3]}"><span>${esc(p[0])}</span><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div>`).join("")}</div>
-    <h3>Puntuación media por área (ESO, escala de 1 a 5)</h3>
+    <h3>Puntuación media por área (escala de 1 a 5)</h3>
     <div class="sf-legend">${SELFIE.part.map(p => `<span><i style="--c:${p[3]}"></i>${esc(p[0])}</span>`).join("")}</div>
     <div class="sf-areas">${bars}</div>
     <p class="note">El alumnado no responde a las áreas de Liderazgo y Desarrollo profesional continuo.</p>
